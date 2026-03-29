@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>言語学級スクリーニング・チェック</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; max-width: 600px; margin: auto; }
+        .item { margin-bottom: 15px; padding: 10px; border-bottom: 1px solid #ddd; }
+        .result-box { margin-top: 30px; padding: 20px; border-radius: 10px; background: #fff3e0; display: none; }
+        button { background: #673ab7; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>言語通級指導 簡易スクリーニング</h2>
+    <p>お子様の様子に当てはまるものにチェックを入れてください。</p>
+    
+    <div id="questions">
+        <div class="item"><input type="checkbox" class="check"> 特定の音が正しく発音できない（例：「さかな」が「たかな」になる）</div>
+        <div class="item"><input type="checkbox" class="check"> 話し始めに音を繰り返したり、詰まったりすることがある（吃音の疑い）</div>
+        <div class="item"><input type="checkbox" class="check"> 語彙が少なく、自分の言いたいことを文章で説明するのが難しい</div>
+        <div class="item"><input type="checkbox" class="check"> 相手の言うことを聞き返したり、指示を理解するのに時間がかかる</div>
+        <div class="item"><input type="checkbox" class="check"> 助詞（て・に・を・は）の使い間違いが目立つ</div>
+    </div>
+
+    <button onclick="analyze()">判定する</button>
+
+    <div id="resultArea" class="result-box">
+        <h3>分析結果とアドバイス</h3>
+        <p id="feedback"></p>
+    </div>
+
+    <script>
+        function analyze() {
+            const checks = document.querySelectorAll('.check:checked').length;
+            const resArea = document.getElementById('resultArea');
+            const feedback = document.getElementById('feedback');
+            resArea.style.display = "block";
+
+            if (checks === 0) {
+                feedback.innerText = "現在、言語面での顕著な課題は見られません。引き続き経過を見守ってください。";
+            } else if (checks <= 2) {
+                feedback.innerText = "いくつかの課題が見られます。まずは担任の先生に相談し、校内の支援体制を確認することをお勧めします。";
+            } else {
+                feedback.innerText = "複数の項目に該当があります。言語聴覚士や専門家による詳細な評価を受けるため、言語学級（通級指導教室）への相談を強く検討してください。";
+            }
+        }
+    </script>
+</body>
+</html>
